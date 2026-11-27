@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Encanto das Flores · Floricultura</title>
+<meta name="description" content="Floricultura Encanto das Flores: buquês montados na hora, plantas, vasos, terra e adubo. Monte seu buquê e encomende pelo WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F8F2E9'/%3E%3Ccircle cx='32' cy='30' r='12' fill='%23E8A1B6'/%3E%3Ccircle cx='32' cy='30' r='4' fill='%23C9627F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: página única com faixas largas; hero em duas colunas (texto + selo da logo), vitrine em grade, montador de buquê como peça interativa. */
+img{max-width:100%}
+:root{
+  --bg:#F8F2E9;        /* creme da logo */
+  --bg-2:#F1E7DA;      /* creme mais fundo */
+  --fg:#2F2B26;        /* marrom-quase-preto */
+  --muted:#6F675D;
+  --olive:#4F5E3B;     /* verde das folhas/texto da logo */
+  --olive-2:#6E7F55;
+  --rose:#E8A1B6;      /* rosa dos lírios */
+  --rose-2:#C9627F;    /* rosa escuro p/ links e preços */
+  --card:#FFFCF8;
+  --line:#E3D7C6;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1E1C19;--bg-2:#262320;--fg:#F1EAE0;--muted:#B8AEA1;--olive:#A9BB8A;--olive-2:#8E9F72;
+  --rose:#E8A1B6;--rose-2:#F0A9BE;--card:#2B2824;--line:#3E3933;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1E1C19;--bg-2:#262320;--fg:#F1EAE0;--muted:#B8AEA1;--olive:#A9BB8A;--olive-2:#8E9F72;
+  --rose:#E8A1B6;--rose-2:#F0A9BE;--card:#2B2824;--line:#3E3933;color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,4.6rem)}
+h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+a{color:var(--rose-2)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);font-weight:700}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;background:var(--olive);color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn.ghost{background:transparent;color:var(--olive);border:1.5px solid var(--olive)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.7rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--olive);font-family:var(--display);font-size:1.35rem;font-weight:600}
+.brand svg{width:34px;height:34px}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{color:var(--fg);text-decoration:none;font-weight:600;font-size:.95rem}
+nav ul a:hover{color:var(--rose-2)}
+@media (max-width:640px){nav ul{display:none}}
+
+/* hero */
+.hero{padding-block:3.5rem 4rem;display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34rem;margin-block:1.2rem 1.8rem}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.seal{aspect-ratio:1;max-width:100%;width:min(100%,380px);justify-self:center;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(60,40,30,.45);display:grid;place-items:center;position:relative;overflow:hidden}
+.seal svg{width:100%;height:100%}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.seal{width:min(80%,300px)}}
+
+/* faixas */
+section{padding-block:3.5rem}
+.band{background:var(--bg-2)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.sec-head p{color:var(--muted);max-width:32rem}
+
+/* categorias */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.3rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.cat .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--rose) 35%,var(--card))}
+.cat .ico svg{width:26px;height:26px}
+.cat small{color:var(--muted)}
+@media (max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.cats{grid-template-columns:1fr}}
+
+/* vitrine */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.prod .img{aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;position:relative}
+.prod .img svg{width:46%;height:46%}
+.prod .tag{position:absolute;top:.8rem;left:.8rem;background:var(--olive);color:#fff;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px;font-weight:700}
+.prod .body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.prod .body p{color:var(--muted);font-size:.95rem;flex:1}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:.6rem}
+.price b{font-family:var(--display);font-size:1.5rem;color:var(--rose-2);font-variant-numeric:tabular-nums}
+.price button{background:transparent;border:1.5px solid var(--olive);color:var(--olive);border-radius:999px;padding:.4rem .9rem;font:inherit;font-weight:700;cursor:pointer}
+.price button:hover{background:var(--olive);color:#fff}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.p1{background:linear-gradient(135deg,#F6D5DF,#EBB4C5)}
+.p2{background:linear-gradient(135deg,#E6ECD6,#C9D6AE)}
+.p3{background:linear-gradient(135deg,#F3E3CF,#E2C7A6)}
+.p4{background:linear-gradient(135deg,#FBE8D3,#F2C9A8)}
+.p5{background:linear-gradient(135deg,#E8E1F2,#CFC2E3)}
+.p6{background:linear-gradient(135deg,#DDE8E0,#B9CFC0)}
+
+/* montador */
+.builder{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start}
+.opts{display:grid;gap:1.2rem}
+.opt h3{margin-bottom:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips label{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.45rem .9rem;cursor:pointer;font-weight:600;font-size:.95rem;user-select:none}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){border-color:var(--olive);background:var(--olive);color:#fff}
+.chips label:has(input:focus-visible){outline:3px solid var(--rose);outline-offset:2px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem;position:sticky;top:5rem}
+.summary dl{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;margin:1rem 0;font-variant-numeric:tabular-nums}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0;text-align:right}
+.summary .total{border-top:1px solid var(--line);padding-top:.8rem;display:flex;justify-content:space-between;align-items:baseline}
+.summary .total b{font-family:var(--display);font-size:2rem;color:var(--rose-2)}
+.summary textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.7rem;font:inherit;background:var(--bg);color:var(--fg);resize:vertical;min-height:70px;margin-top:.6rem}
+.summary .btn{width:100%;text-align:center;margin-top:.9rem}
+.toast{margin-top:.7rem;font-size:.9rem;color:var(--olive);font-weight:700}
+@media (max-width:820px){.builder{grid-template-columns:1fr}.summary{position:static}}
+
+/* sobre + como funciona */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.about blockquote{margin:0;font-family:var(--display);font-size:1.6rem;font-style:italic;color:var(--olive);border-left:3px solid var(--rose);padding-left:1rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem;min-width:0}
+.step .n{font-family:var(--display);font-size:2rem;color:var(--rose-2);line-height:1}
+@media (max-width:760px){.about,.steps{grid-template-columns:1fr}}
+
+/* contato */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.contact .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:grid;gap:.6rem;min-width:0}
+.contact .card strong{color:var(--olive)}
+.contact form{display:grid;gap:.7rem}
+.contact input,.contact select,.contact textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.7rem .8rem;font:inherit;background:var(--bg);color:var(--fg)}
+.contact textarea{min-height:90px;resize:vertical}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.contact{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:1.6rem 2.2rem;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){.prod,.cat{transition:transform .25s ease,box-shadow .25s ease}.prod:hover,.cat:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(60,40,30,.5)}}
+
+/* fotos */
+.prod .img img,.cat img,.about-media img,.hero-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .img{overflow:hidden;background:var(--bg-2)}
+.prod .img img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.prod:hover .img img{transform:scale(1.07)}
+.cat{padding:0;overflow:hidden;position:relative;aspect-ratio:3/4;max-width:100%;text-decoration:none;color:#fff;justify-content:end}
+.cat img{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cat:hover img{transform:scale(1.08)}
+.cat-body{position:relative;padding:1.2rem;background:linear-gradient(to top,rgba(30,25,20,.85),rgba(30,25,20,0));display:flex;flex-direction:column;gap:.3rem}
+.cat-body h3{color:#fff}.cat-body small{color:#EDE4D8}
+.hero{position:relative;overflow:hidden;padding-block:0;display:block;color:#fff}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{animation:kb 18s ease-in-out infinite alternate;transform-origin:60% 40%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(40,32,24,.78) 0%,rgba(40,32,24,.55) 50%,rgba(40,32,24,.25) 100%)}
+#petals{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center;padding-block:5.5rem 6rem;min-height:min(78vh,720px)}
+.hero .eyebrow{color:var(--rose)}
+.hero p.lead{color:#F3EBE0}
+.hero h1{color:#fff}
+.hero .btn.ghost{color:#fff;border-color:#fff}
+.hero .btn{background:var(--rose-2)}
+.hero .seal{background:rgba(255,252,248,.92);border-color:transparent;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.hero-in>div:first-child>*{opacity:0;transform:translateY(18px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-in>div:first-child>*:nth-child(2){animation-delay:.15s}.hero-in>div:first-child>*:nth-child(3){animation-delay:.3s}.hero-in>div:first-child>*:nth-child(4){animation-delay:.45s}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+@media (max-width:760px){.hero-in{grid-template-columns:1fr;padding-block:4rem 4.5rem}}
+.monte{position:relative}
+.monte::before{content:"";position:absolute;inset:0;background:var(--bgimg) center/cover;opacity:.12;pointer-events:none}
+.monte .wrap{position:relative}
+.about-media{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;max-width:100%}
+.about-media blockquote{position:absolute;left:1.2rem;right:1.2rem;bottom:1.2rem;background:rgba(255,252,248,.92);color:var(--olive);border-radius:14px;padding:1rem 1.2rem;font-size:1.25rem;border-left:0}
+.about-media blockquote span{color:var(--muted)}
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+header.small nav{padding-block:.4rem}
+header nav{transition:padding .3s}
+.summary .total b{transition:transform .2s}
+.summary .total b.bump{transform:scale(1.12)}
+@media (prefers-reduced-motion:reduce){.reveal,.hero-in>div:first-child>*{opacity:1;transform:none;animation:none;transition:none}.hero-bg img{animation:none}#petals{display:none}}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lily" viewBox="0 0 64 64">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 58 C32 46 30 40 26 34" stroke="#4F5E3B" stroke-width="2.4"/>
+        <path d="M30 46 C22 46 18 42 14 40 C22 36 28 38 30 46Z" fill="#6E7F55"/>
+        <path d="M32 50 C40 50 44 46 48 44 C40 40 34 42 32 50Z" fill="#6E7F55"/>
+        <path d="M26 34 C18 30 12 22 16 14 C22 18 26 26 26 34Z" fill="#E8A1B6"/>
+        <path d="M26 34 C26 24 28 14 34 8 C38 16 34 26 26 34Z" fill="#F2BCCB"/>
+        <path d="M26 34 C34 30 42 28 50 32 C42 36 34 38 26 34Z" fill="#E8A1B6"/>
+        <path d="M26 34 C32 24 40 20 48 20 C44 28 36 34 26 34Z" fill="#D98BA3"/>
+        <path d="M26 34 C20 28 12 26 6 30 C12 34 20 36 26 34Z" fill="#F2BCCB"/>
+        <path d="M26 34 l6 -12 M26 34 l9 -7 M26 34 l-7 -9" stroke="#C9627F" stroke-width="1.2"/>
+      </g>
+    </symbol>
+    <symbol id="vase" viewBox="0 0 64 64"><path d="M22 10h20v6c0 6 8 8 8 20 0 12-8 20-18 20S14 48 14 36c0-12 8-14 8-20z" fill="#E2C7A6" stroke="#4F5E3B" stroke-width="2"/><path d="M26 10h12" stroke="#4F5E3B" stroke-width="2"/></symbol>
+    <symbol id="soil" viewBox="0 0 64 64"><path d="M10 40c8-10 36-10 44 0v10H10z" fill="#8B5E3C"/><path d="M14 52h36" stroke="#4F5E3B" stroke-width="3" stroke-linecap="round"/><path d="M32 40V26m0 0c-6 0-8-6-8-10 6 0 8 4 8 10zm0 0c6 0 8-6 8-10-6 0-8 4-8 10z" fill="#6E7F55" stroke="#4F5E3B" stroke-width="1.5"/></symbol>
+    <symbol id="plant" viewBox="0 0 64 64"><path d="M20 44h24l-3 14H23z" fill="#D98BA3" stroke="#4F5E3B" stroke-width="2"/><path d="M32 44V22" stroke="#4F5E3B" stroke-width="2.5"/><path d="M32 30c-10 0-16-6-16-14 10 0 16 6 16 14zm0-6c10 0 16-6 16-14-10 0-16 6-16 14zm0 14c-8 0-12-4-12-10 8 0 12 4 12 10z" fill="#6E7F55"/></symbol>
+    <symbol id="bouquet" viewBox="0 0 64 64"><path d="M24 56l8-18 8 18z" fill="#E2C7A6" stroke="#4F5E3B" stroke-width="2"/><circle cx="22" cy="26" r="8" fill="#E8A1B6"/><circle cx="42" cy="26" r="8" fill="#F2BCCB"/><circle cx="32" cy="18" r="9" fill="#D98BA3"/><circle cx="32" cy="32" r="7" fill="#F6D5DF"/><circle cx="22" cy="26" r="2.5" fill="#C9627F"/><circle cx="42" cy="26" r="2.5" fill="#C9627F"/><circle cx="32" cy="18" r="3" fill="#C9627F"/></symbol>
+  </defs>
+</svg>
+
+<header><div class="wrap"><nav>
+  <a class="brand" href="#inicio"><svg><use href="#lily"/></svg>Encanto das Flores</a>
+  <ul>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#monte">Monte seu buquê</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a class="btn" href="#contato" style="padding:.55rem 1.1rem">Encomendar</a>
+</nav></div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="hero-bg"><img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=1600&h=1000&fit=crop&q=65&auto=format" alt=""></div><canvas id="petals" aria-hidden="true"></canvas><div class="wrap hero-in">
+  <div>
+    <p class="eyebrow">Floricultura · buquês, vasos e jardim</p>
+    <h1>Flores frescas, feitas com encanto.</h1>
+    <p class="lead">Buquês montados no dia, plantas para a casa e tudo o que o seu jardim precisa: terra, vasos e adubo. Encomende pelo WhatsApp e retire na loja ou receba em casa.</p>
+    <div class="cta">
+      <a class="btn" href="#monte">Montar meu buquê</a>
+      <a class="btn ghost" href="#produtos">Ver produtos</a>
+    </div>
+  </div>
+  <div class="seal reveal" aria-label="Selo Encanto das Flores">
+    <svg viewBox="0 0 400 400" role="img">
+      <circle cx="200" cy="200" r="186" fill="none" stroke="#6E7F55" stroke-width="2"/>
+      <circle cx="200" cy="200" r="176" fill="none" stroke="#6E7F55" stroke-width=".8"/>
+      <g fill="#E8A1B6" opacity=".9"><ellipse cx="300" cy="118" rx="22" ry="11" transform="rotate(-35 300 118)"/><ellipse cx="322" cy="150" rx="16" ry="8" transform="rotate(20 322 150)"/><ellipse cx="96" cy="286" rx="20" ry="10" transform="rotate(30 96 286)"/><ellipse cx="74" cy="252" rx="14" ry="7" transform="rotate(-25 74 252)"/></g>
+      <path d="M110 300 q40 -30 90 -10" fill="none" stroke="#6E7F55" stroke-width="2.5" stroke-linecap="round"/><path d="M135 288 q6 -14 20 -12 q-2 14 -20 12z M160 285 q10 -12 24 -8 q-6 13 -24 8z" fill="#6E7F55"/>
+      <text x="200" y="215" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="58" fill="#4F5E3B" font-weight="500">Encanto</text>
+      <text x="200" y="262" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="40" fill="#4F5E3B" font-style="italic">das Flores</text>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band" id="categorias"><div class="wrap">
+  <div class="sec-head reveal"><div><p class="eyebrow">O que você encontra</p><h2>Quatro cantinhos da loja</h2></div></div>
+  <div class="cats"><a class="cat reveal" href="#produtos" style="--d:0.0s"><img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=700&h=900&fit=crop&q=70&auto=format" alt="" loading="lazy"><div class="cat-body"><h3>Buquês</h3><small>Rosas, lírios, girassóis e arranjos mistos para presente ou decoração.</small></div></a><a class="cat reveal" href="#produtos" style="--d:0.08s"><img src="https://images.unsplash.com/photo-1491147334573-44cbb4602074?w=700&h=900&fit=crop&q=70&auto=format" alt="" loading="lazy"><div class="cat-body"><h3>Plantas</h3><small>Suculentas, calatheas, samambaias e plantas de sombra para dentro de casa.</small></div></a><a class="cat reveal" href="#produtos" style="--d:0.16s"><img src="https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?w=700&h=900&fit=crop&q=70&auto=format" alt="" loading="lazy"><div class="cat-body"><h3>Vasos</h3><small>Cerâmica, barro e plástico, do mini cachepô ao vaso de 40 cm.</small></div></a><a class="cat reveal" href="#produtos" style="--d:0.24s"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=700&h=900&fit=crop&q=70&auto=format" alt="" loading="lazy"><div class="cat-body"><h3>Terra e adubo</h3><small>Substrato, terra vegetal, húmus de minhoca e fertilizante.</small></div></a>
+  </div>
+</div></section>
+
+<section class="wrap" id="produtos">
+  <div class="sec-head reveal"><div><p class="eyebrow">Vitrine</p><h2>Mais pedidos da semana</h2></div><p>Preços de referência. Valores de entrega são combinados no WhatsApp conforme o bairro.</p></div>
+  <div class="grid">
+    <article class="prod reveal" style="--d:0.0s"><div class="img"><img src="https://images.unsplash.com/photo-1457089328109-e5d9bd499191?w=800&h=600&fit=crop&q=70&auto=format" alt="Buquê de rosas vermelhas" loading="lazy"><span class="tag">Mais vendido</span></div><div class="body"><h3>Buquê rústico de rosas</h3><p>Rosas colombianas, folhagem fresca e embalagem em papel kraft com laço de cetim.</p><div class="price"><b>R$ 89,90</b><button type="button" data-add="Buquê 12 rosas">Quero</button></div></div></article>
+    <article class="prod reveal" style="--d:0.1s"><div class="img"><img src="https://images.unsplash.com/photo-1502977249166-824b3a8a4d6d?w=800&h=600&fit=crop&q=70&auto=format" alt="Lírio rosa em vaso de vidro" loading="lazy"></div><div class="body"><h3>Lírio rosa em vaso</h3><p>Três hastes do lírio da nossa logo, em vaso de vidro. Abre ao longo da semana e perfuma a casa toda.</p><div class="price"><b>R$ 74,90</b><button type="button" data-add="Lírio rosa em vaso">Quero</button></div></div></article>
+    <article class="prod reveal" style="--d:0.2s"><div class="img"><img src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?w=800&h=600&fit=crop&q=70&auto=format" alt="Girassóis" loading="lazy"></div><div class="body"><h3>Buquê de girassóis</h3><p>Cinco girassóis grandes com eucalipto. Favorito para aniversários.</p><div class="price"><b>R$ 69,90</b><button type="button" data-add="Buquê de girassóis">Quero</button></div></div></article>
+    <article class="prod reveal" style="--d:0.0s"><div class="img"><img src="https://images.unsplash.com/photo-1459156212016-c812468e2115?w=800&h=600&fit=crop&q=70&auto=format" alt="Suculentas em vasinhos de barro" loading="lazy"></div><div class="body"><h3>Kit 3 suculentas</h3><p>Três mudas em vasinhos de barro, com pedrinhas brancas. Quase não precisa de rega.</p><div class="price"><b>R$ 39,90</b><button type="button" data-add="Kit suculentas">Quero</button></div></div></article>
+    <article class="prod reveal" style="--d:0.1s"><div class="img"><img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=800&h=600&fit=crop&q=70&auto=format" alt="Planta em vaso de cerâmica" loading="lazy"></div><div class="body"><h3>Vaso de cerâmica 25 cm</h3><p>Esmaltado, com prato. Disponível em terracota, verde-sálvia e off-white.</p><div class="price"><b>R$ 54,90</b><button type="button" data-add="Vaso cerâmica 25 cm">Quero</button></div></div></article>
+    <article class="prod reveal" style="--d:0.2s"><div class="img"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&h=600&fit=crop&q=70&auto=format" alt="Terra e pá de jardinagem" loading="lazy"><span class="tag">Jardim</span></div><div class="body"><h3>Substrato premium 5 kg</h3><p>Terra vegetal com húmus de minhoca e vermiculita. Pronto para replantar.</p><div class="price"><b>R$ 24,90</b><button type="button" data-add="Substrato 5 kg">Quero</button></div></div></article>
+  </div>
+</section>
+
+<section class="band monte" id="monte" style="--bgimg:url(https://images.unsplash.com/photo-1522748906645-95d8adfd52c7?w=1600&h=900&fit=crop&q=55&auto=format)"><div class="wrap">
+  <div class="sec-head reveal"><div><p class="eyebrow">Do seu jeito</p><h2>Monte seu buquê</h2></div><p>Escolha as flores, o tamanho e a embalagem. O valor aparece na hora e o pedido vai pronto pro WhatsApp.</p></div>
+  <div class="builder reveal">
+    <div class="opts">
+      <div class="opt"><h3>Flor principal</h3><div class="chips" id="flor">
+        <label><input type="radio" name="flor" value="Rosas" data-p="6.5" checked>Rosas</label>
+        <label><input type="radio" name="flor" value="Lírios" data-p="9">Lírios</label>
+        <label><input type="radio" name="flor" value="Girassóis" data-p="11">Girassóis</label>
+        <label><input type="radio" name="flor" value="Gérberas" data-p="5">Gérberas</label>
+        <label><input type="radio" name="flor" value="Astromélias" data-p="4">Astromélias</label>
+      </div></div>
+      <div class="opt"><h3>Quantidade de hastes</h3><div class="chips" id="qtd">
+        <label><input type="radio" name="qtd" value="6" checked>6 hastes</label>
+        <label><input type="radio" name="qtd" value="12">12 hastes</label>
+        <label><input type="radio" name="qtd" value="18">18 hastes</label>
+        <label><input type="radio" name="qtd" value="24">24 hastes</label>
+      </div></div>
+      <div class="opt"><h3>Complementos</h3><div class="chips" id="extras">
+        <label><input type="checkbox" value="Eucalipto" data-p="8">Eucalipto <small>+R$ 8</small></label>
+        <label><input type="checkbox" value="Mosquitinho" data-p="6">Mosquitinho <small>+R$ 6</small></label>
+        <label><input type="checkbox" value="Cartão escrito à mão" data-p="5">Cartão à mão <small>+R$ 5</small></label>
+        <label><input type="checkbox" value="Caixa de bombons" data-p="22">Bombons <small>+R$ 22</small></label>
+      </div></div>
+      <div class="opt"><h3>Embalagem</h3><div class="chips" id="emb">
+        <label><input type="radio" name="emb" value="Papel kraft" data-p="0" checked>Papel kraft</label>
+        <label><input type="radio" name="emb" value="Papel coreano" data-p="10">Papel coreano <small>+R$ 10</small></label>
+        <label><input type="radio" name="emb" value="Caixa box" data-p="25">Caixa box <small>+R$ 25</small></label>
+      </div></div>
+    </div>
+    <aside class="summary" aria-live="polite">
+      <p class="eyebrow">Seu buquê</p>
+      <dl id="resumo"></dl>
+      <div class="total"><span>Total</span><b id="total">R$ 0,00</b></div>
+      <label for="obs" style="display:block;margin-top:.8rem;font-weight:600">Recado ou observação</label>
+      <textarea id="obs" placeholder="Ex.: entregar sexta à tarde, é surpresa"></textarea>
+      <button class="btn" type="button" id="pedir">Enviar pedido pelo WhatsApp</button>
+      <div class="toast" id="toast" hidden></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="wrap" id="sobre">
+  <div class="about reveal">
+    <div>
+      <p class="eyebrow">Sobre a loja</p>
+      <h2>Uma floricultura de bairro, com cara de casa</h2>
+      <p style="margin-top:1rem;color:var(--muted)">A Encanto das Flores nasceu da vontade de ter um lugar onde dá pra chegar, escolher flor por flor e sair com um buquê montado na hora. Trabalhamos com produtores da região, trocamos o estoque duas vezes por semana e cuidamos de cada planta até ela ir pra casa de alguém.</p>
+      <div class="steps">
+        <div class="step reveal"><div class="n">1</div><h3>Escolha</h3><p>Pela vitrine, pelo montador ou mandando uma foto de referência.</p></div>
+        <div class="step reveal"><div class="n">2</div><h3>Confirme</h3><p>Fechamos valor, data e endereço pelo WhatsApp. Pagamento por Pix ou cartão.</p></div>
+        <div class="step reveal"><div class="n">3</div><h3>Receba</h3><p>Retire na loja ou receba em casa no mesmo dia, para pedidos até as 14h.</p></div>
+      </div>
+    </div>
+    <div class="about-media"><img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=900&h=1100&fit=crop&q=70&auto=format" alt="Buquê misto sendo montado" loading="lazy"><blockquote>"Flor boa é a que chega fresca e dura a semana inteira. O resto é laço."<br><span style="font-size:1rem;font-style:normal;color:var(--muted);display:block;margin-top:.6rem">Equipe Encanto das Flores</span></blockquote></div>
+  </div>
+</section>
+
+<section class="band" id="contato"><div class="wrap">
+  <div class="sec-head reveal"><div><p class="eyebrow">Fale com a gente</p><h2>Encomendas e dúvidas</h2></div></div>
+  <div class="contact reveal">
+    <div class="card">
+      <strong>WhatsApp</strong>
+      <span id="zap">(11) 90000-0000</span>
+      <strong>Endereço</strong>
+      <span>Rua das Flores, 123 · Centro</span>
+      <strong>Horário</strong>
+      <div class="hours">
+        <span>Seg a sex</span><span>8h às 19h</span>
+        <span>Sábado</span><span>8h às 16h</span>
+        <span>Domingo</span><span>Fechado</span>
+      </div>
+      <strong>Instagram</strong>
+      <span>@encantodasflores</span>
+    </div>
+    <form class="card" id="form">
+      <strong>Deixe seu recado</strong>
+      <label for="nome">Nome</label><input id="nome" required>
+      <label for="tel">Telefone</label><input id="tel" type="tel" required>
+      <label for="tipo">Assunto</label>
+      <select id="tipo"><option>Encomenda de buquê</option><option>Plantas e vasos</option><option>Decoração de evento</option><option>Outro</option></select>
+      <label for="msg">Mensagem</label><textarea id="msg"></textarea>
+      <button class="btn" type="submit">Enviar</button>
+      <div class="toast" id="toast2" hidden></div>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="ano"></span> Encanto das Flores · Floricultura</span>
+  <span>Buquês · Plantas · Vasos · Terra e adubo</span>
+</div></footer>
+
+<script>
+(function(){
+  const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const q = s => document.querySelector(s);
+  const qa = s => [...document.querySelectorAll(s)];
+  const ZAP = '5511900000000';
+  function calc(){
+    const flor = q('#flor input:checked'), qtd = +q('#qtd input:checked').value, emb = q('#emb input:checked');
+    const extras = qa('#extras input:checked');
+    const base = +flor.dataset.p * qtd + 15; // 15 = montagem
+    let total = base + +emb.dataset.p;
+    const rows = [[`${qtd} ${flor.value.toLowerCase()}`, brl(+flor.dataset.p*qtd)],['Montagem', brl(15)]];
+    extras.forEach(e=>{ total += +e.dataset.p; rows.push([e.value, brl(+e.dataset.p)]); });
+    if(+emb.dataset.p) rows.push([emb.value, brl(+emb.dataset.p)]); else rows.push([emb.value,'incluso']);
+    q('#resumo').innerHTML = rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+    q('#total').textContent = brl(total);
+    return {flor:flor.value,qtd,emb:emb.value,extras:extras.map(e=>e.value),total};
+  }
+  qa('#monte input').forEach(i=>i.addEventListener('change',calc));
+  calc();
+  q('#pedir').addEventListener('click',()=>{
+    const p = calc(), obs = q('#obs').value.trim();
+    const txt = `Oi! Quero encomendar um buquê:\n• ${p.qtd} hastes de ${p.flor}\n• Embalagem: ${p.emb}` +
+      (p.extras.length?`\n• Complementos: ${p.extras.join(', ')}`:'') + `\n• Total: ${brl(p.total)}` + (obs?`\n\nObs.: ${obs}`:'');
+    const url = 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(txt);
+    const t = q('#toast'); t.hidden=false; t.textContent='Pedido montado! Abrindo o WhatsApp…';
+    const a = document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  qa('[data-add]').forEach(b=>b.addEventListener('click',()=>{
+    const txt = `Oi! Tenho interesse em: ${b.dataset.add}. Está disponível?`;
+    const a = document.createElement('a'); a.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(txt); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+  }));
+  q('#form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const t = q('#toast2'); t.hidden=false; t.textContent=`Recado enviado, ${q('#nome').value.split(' ')[0]}! Respondemos no WhatsApp em até 1 hora no horário da loja.`;
+    e.target.reset();
+  });
+  q('#ano').textContent = new Date().getFullYear();
+})();
+</script>
+
+<script>
+document.documentElement.classList.remove('no-js');
+// reveal on scroll
+(function(){
+  const els=[...document.querySelectorAll('.reveal')];
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(e=>io.observe(e));
+})();
+// header shrink
+addEventListener('scroll',()=>document.querySelector('header').classList.toggle('small',scrollY>40),{passive:true});
+// total bump
+(function(){const t=document.getElementById('total');new MutationObserver(()=>{t.classList.add('bump');setTimeout(()=>t.classList.remove('bump'),200)}).observe(t,{childList:true})})();
+// pétalas caindo no hero
+(function(){
+  const c=document.getElementById('petals');if(!c)return;const x=c.getContext('2d');
+  const hero=c.parentElement;let W,H,P=[];
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)return;
+  function size(){W=c.width=hero.clientWidth;H=c.height=hero.clientHeight}
+  function mk(y){return{x:Math.random()*W,y:y??-20,r:6+Math.random()*8,s:.4+Math.random()*.8,a:Math.random()*Math.PI*2,w:Math.random()*.6+.2,t:Math.random()*100,c:['#E8A1B6','#F2BCCB','#D98BA3','#F6D5DF'][Math.random()*4|0]}}
+  size();for(let i=0;i<28;i++)P.push(mk(Math.random()*H));
+  addEventListener('resize',size);
+  function draw(){x.clearRect(0,0,W,H);for(const p of P){p.t+=.02;p.y+=p.s;p.x+=Math.sin(p.t)*p.w;p.a+=.01;
+    if(p.y>H+20){Object.assign(p,mk())}
+    x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=.85;x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,p.r,p.r*.55,0,0,Math.PI*2);x.fill();x.restore()}
+    requestAnimationFrame(draw)}
+  draw();
+})();
+</script>
+
+</body>
+</html>
